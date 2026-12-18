@@ -6,35 +6,53 @@ import { SkillsOverviewSection } from '../components/home/SkillsOverviewSection'
 import { AboutPreviewSection } from '../components/home/AboutPreviewSection';
 import { ContactCtaSection } from '../components/home/ContactCtaSection';
 import { SeoHead } from '../components/common/SeoHead';
-import { fetchProjects } from '../lib/api';
+import { PageTransition } from '../components/common/MotionPrimitives';
+import { AnimatedBackground } from '../components/common/AnimatedBackground';
+import { fetchPortfolioSettings, fetchProjects } from '../lib/api';
 import { Project } from '../types';
-import { INITIAL_PROJECTS } from '../data/initialData';
+import { INITIAL_PROJECTS, INITIAL_SETTINGS } from '../data/initialData';
 
 export const HomePage: React.FC = () => {
   const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS);
+  const [cvUrl, setCvUrl] = useState<string>(INITIAL_SETTINGS.cvUrl);
+  const [loadingProjects, setLoadingProjects] = useState<boolean>(true);
 
   useEffect(() => {
-    fetchProjects().then((data) => {
-      if (data && data.length > 0) {
-        setProjects(data);
-      }
-    });
+    let mounted = true;
+    Promise.all([fetchProjects(), fetchPortfolioSettings()])
+      .then(([projData, settingsData]) => {
+        if (!mounted) return;
+        setProjects(projData);
+        if (settingsData?.cvUrl) {
+          setCvUrl(settingsData.cvUrl);
+        }
+      })
+      .finally(() => {
+        if (mounted) setLoadingProjects(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   return (
-    <>
+    <PageTransition>
       <SeoHead
-        title="Full-Stack Developer & Software Engineer"
+        title="Full-Stack Developer"
         description="Official portfolio of Abdushekur Aman — Full-Stack Developer and Information Science student at Haramaya University, Harar, Ethiopia."
       />
-      <div className="space-y-6">
-        <HeroSection />
-        <SpecializationSection />
-        <FeaturedProjectsSection projects={projects} />
-        <SkillsOverviewSection />
-        <AboutPreviewSection />
-        <ContactCtaSection />
+      <div className="relative overflow-hidden">
+        <AnimatedBackground />
+        <div className="relative z-10 space-y-6">
+          <HeroSection projects={projects} cvUrl={cvUrl} />
+          <SpecializationSection />
+          <FeaturedProjectsSection projects={projects} loading={loadingProjects} />
+          <SkillsOverviewSection />
+          <AboutPreviewSection />
+          <ContactCtaSection />
+        </div>
       </div>
-    </>
+    </PageTransition>
   );
 };

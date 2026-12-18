@@ -1,15 +1,34 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Download, Printer, MapPin, Github, Mail, Send } from 'lucide-react';
 import { SeoHead } from '../components/common/SeoHead';
-import { INITIAL_PROJECTS, TECHNICAL_SKILLS } from '../data/initialData';
+import { PageTransition } from '../components/common/MotionPrimitives';
+import {
+  INITIAL_PROJECTS,
+  INITIAL_SETTINGS,
+  TECHNICAL_SKILLS,
+} from '../data/initialData';
+import { fetchPortfolioSettings, fetchProjects } from '../lib/api';
+import { Project } from '../types';
 
 export const ResumePage: React.FC = () => {
+  const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS);
+  const [cvUrl, setCvUrl] = useState<string>(INITIAL_SETTINGS.cvUrl);
+
+  useEffect(() => {
+    Promise.all([fetchProjects(), fetchPortfolioSettings()]).then(
+      ([projData, settings]) => {
+        setProjects(projData);
+        if (settings?.cvUrl) setCvUrl(settings.cvUrl);
+      }
+    );
+  }, []);
+
   const handlePrint = () => {
     window.print();
   };
 
   return (
-    <>
+    <PageTransition>
       <SeoHead
         title="Curriculum Vitae (CV) & Resume"
         description="Curriculum Vitae of Abdushekur Aman — Full-Stack Developer and Information Science student at Haramaya University, Harar, Ethiopia."
@@ -17,7 +36,7 @@ export const ResumePage: React.FC = () => {
 
       <div className="py-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Actions */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/10 print:hidden">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
               Curriculum Vitae
@@ -29,6 +48,7 @@ export const ResumePage: React.FC = () => {
 
           <div className="flex items-center gap-2.5">
             <button
+              type="button"
               onClick={handlePrint}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 text-xs font-medium transition-colors"
             >
@@ -37,8 +57,10 @@ export const ResumePage: React.FC = () => {
             </button>
 
             <a
-              href="/resume.pdf"
+              href={cvUrl}
               download="Abdushekur_Aman_CV.pdf"
+              target={cvUrl.startsWith('http') ? '_blank' : undefined}
+              rel={cvUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shadow-sm transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
@@ -59,7 +81,7 @@ export const ResumePage: React.FC = () => {
                 Full-Stack Developer
               </p>
               <p className="text-xs text-slate-500 max-w-md pt-1 leading-relaxed">
-                Information Science student at Haramaya University building web and mobile applications with practical architecture.
+                Information Science student at Haramaya University building web applications, PWAs, and mobile apps.
               </p>
             </div>
 
@@ -92,7 +114,7 @@ export const ResumePage: React.FC = () => {
               <span className="font-bold text-slate-900 dark:text-white">
                 Haramaya University
               </span>
-              <span className="text-slate-500">Ethiopia</span>
+              <span className="text-slate-500">Harar, Ethiopia</span>
             </div>
             <p className="text-xs text-brand-600 dark:text-brand-400">
               Information Science Student
@@ -127,11 +149,14 @@ export const ResumePage: React.FC = () => {
               Projects
             </h3>
 
-            {INITIAL_PROJECTS.map((proj) => (
+            {projects.map((proj) => (
               <div key={proj.id} className="space-y-1 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-slate-900 dark:text-white">
-                    {proj.title}
+                    {proj.title}{' '}
+                    <span className="font-normal text-slate-400">
+                      ({proj.categoryName})
+                    </span>
                   </span>
                   <span className="font-mono text-[11px] text-slate-500">
                     {proj.status === 'COMPLETED' ? 'Completed' : 'In Progress'}
@@ -148,6 +173,6 @@ export const ResumePage: React.FC = () => {
           </div>
         </div>
       </div>
-    </>
+    </PageTransition>
   );
 };

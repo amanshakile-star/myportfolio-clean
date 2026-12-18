@@ -1,135 +1,155 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Github, ArrowRight } from 'lucide-react';
-import { Project } from '../../types';
-import { StatusBadge } from '../common/StatusBadge';
+import { ArrowRight } from 'lucide-react';
+import { Project, ProjectCategory } from '../../types';
 import { SectionHeading } from '../common/SectionHeading';
+import { ProjectCard } from '../common/ProjectCard';
+import { Reveal } from '../common/MotionPrimitives';
+import {
+  PROJECT_CATEGORIES,
+  normalizeProjectCategory,
+} from '../../data/initialData';
 
 interface FeaturedProjectsSectionProps {
   projects: Project[];
+  loading?: boolean;
 }
 
-export const FeaturedProjectsSection: React.FC<FeaturedProjectsSectionProps> = ({ projects }) => {
-  const completedProjects = projects.filter((p) => p.status === 'COMPLETED');
-  const inProgressProjects = projects.filter((p) => p.status === 'IN_DEVELOPMENT');
+export const FeaturedProjectsSection: React.FC<
+  FeaturedProjectsSectionProps
+> = ({ projects, loading = false }) => {
+  const [selectedCategory, setSelectedCategory] = useState<
+    'ALL' | ProjectCategory
+  >('ALL');
 
-  const renderCard = (project: Project) => {
-    const liveLink = project.links.find((l) => l.type === 'DEMO')?.url;
-    const githubLink = project.links.find((l) => l.type === 'GITHUB')?.url;
+  const filtered =
+    selectedCategory === 'ALL'
+      ? projects
+      : projects.filter(
+          (p) => normalizeProjectCategory(p.categoryName) === selectedCategory
+        );
 
-    return (
-      <div
-        key={project.id}
-        className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-dark-card overflow-hidden shadow-sm flex flex-col justify-between hover:border-brand-500/40 transition-colors"
-      >
-        <div>
-          {/* Cover image */}
-          <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-dark-surface">
-            <img
-              src={project.coverImage || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80'}
-              alt={project.title}
-              className="w-full h-full object-cover"
-              loading="lazy"
-            />
-            <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-black/60 text-white backdrop-blur-md">
-                {project.categoryName}
-              </span>
-              <StatusBadge status={project.status} />
-            </div>
-          </div>
-
-          {/* Details */}
-          <div className="p-5 space-y-2.5">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              {project.title}
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              {project.summary}
-            </p>
-            <div className="flex flex-wrap gap-1 pt-1">
-              {project.technologies.map((t, i) => (
-                <span
-                  key={i}
-                  className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Action Links */}
-        <div className="p-5 pt-0 flex items-center justify-between border-t border-slate-100 dark:border-white/5 mt-3 pt-3">
-          <div className="flex items-center gap-3">
-            {liveLink && (
-              <a
-                href={liveLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline"
-              >
-                <ExternalLink className="w-3 h-3" />
-                Live Demo
-              </a>
-            )}
-            {githubLink && !githubLink.includes('Private') && (
-              <a
-                href={githubLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-              >
-                <Github className="w-3 h-3" />
-                GitHub
-              </a>
-            )}
-          </div>
-
-          <Link
-            to={`/projects/${project.slug}`}
-            className="text-xs font-medium text-slate-500 hover:text-brand-500"
-          >
-            Details →
-          </Link>
-        </div>
-      </div>
-    );
-  };
+  const completedProjects = filtered.filter((p) => p.status === 'COMPLETED');
+  const inProgressProjects = filtered.filter(
+    (p) => p.status === 'IN_DEVELOPMENT'
+  );
 
   return (
-    <section className="py-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-      <SectionHeading
-        badge="Software Projects"
-        title="Projects"
-        subtitle="Completed projects and work currently in development."
-      />
+    <section className="py-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <Reveal>
+        <SectionHeading
+          badge="Software Projects"
+          title="Projects"
+          subtitle="Completed applications and projects currently in development across Web, PWA, and Mobile."
+        />
+      </Reveal>
 
-      {/* Completed Projects Group */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
-            Completed Projects ({completedProjects.length})
-          </h3>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {completedProjects.map(renderCard)}
-        </div>
+      {/* Category Filter */}
+      <div
+        className="flex flex-wrap items-center justify-center gap-2"
+        role="group"
+        aria-label="Filter projects by category"
+      >
+        <button
+          type="button"
+          onClick={() => setSelectedCategory('ALL')}
+          aria-pressed={selectedCategory === 'ALL'}
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all active:scale-[0.98] ${
+            selectedCategory === 'ALL'
+              ? 'bg-brand-600 text-white shadow-sm'
+              : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+          }`}
+        >
+          All ({projects.length})
+        </button>
+
+        {PROJECT_CATEGORIES.map((category) => {
+          const count = projects.filter(
+            (p) => normalizeProjectCategory(p.categoryName) === category
+          ).length;
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+              aria-pressed={selectedCategory === category}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all active:scale-[0.98] ${
+                selectedCategory === category
+                  ? 'bg-brand-600 text-white shadow-sm'
+                  : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+              }`}
+            >
+              {category} ({count})
+            </button>
+          );
+        })}
       </div>
 
-      {/* Projects In Progress Group */}
-      <div className="space-y-4 pt-6">
-        <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
-          <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
-            Projects in Progress ({inProgressProjects.length})
-          </h3>
-        </div>
+      {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {inProgressProjects.map(renderCard)}
+          {[1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              className="h-72 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-dark-card animate-pulse"
+            />
+          ))}
         </div>
+      ) : (
+        <>
+          {/* Completed Projects Group */}
+          {completedProjects.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Completed Projects ({completedProjects.length})
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {completedProjects.map((project, idx) => (
+                  <Reveal key={project.id} delay={Math.min(idx * 0.05, 0.2)}>
+                    <ProjectCard project={project} />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Projects In Progress Group */}
+          {inProgressProjects.length > 0 && (
+            <div className="space-y-4 pt-4">
+              <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Projects in Progress ({inProgressProjects.length})
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {inProgressProjects.map((project, idx) => (
+                  <Reveal key={project.id} delay={Math.min(idx * 0.05, 0.2)}>
+                    <ProjectCard project={project} />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {filtered.length === 0 && (
+            <div className="text-center py-10 rounded-2xl border border-dashed border-slate-300 dark:border-white/10 text-xs text-slate-500">
+              No projects found in the {selectedCategory} category.
+            </div>
+          )}
+        </>
+      )}
+
+      <div className="text-center pt-2">
+        <Link
+          to="/projects"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-brand-500/40 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+        >
+          Browse All Projects & Filters
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
     </section>
   );

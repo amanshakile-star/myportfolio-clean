@@ -1,4 +1,5 @@
 export type ProjectStatus = 'COMPLETED' | 'IN_DEVELOPMENT' | 'ARCHIVED';
+export type ProjectCategory = 'Web' | 'PWA' | 'Mobile';
 
 export interface ProjectLink {
   id?: string;
@@ -28,7 +29,7 @@ export interface Project {
   published: boolean;
   order: number;
   coverImage?: string;
-  categoryName: string;
+  categoryName: ProjectCategory | string;
   architecture?: string;
   architectureDiagram?: string;
   frontendDetails?: string;
@@ -49,7 +50,6 @@ export interface ContactMessage {
   email: string;
   subject: string;
   message: string;
-  ipAddress?: string;
   isRead: boolean;
   createdAt: string | Date;
 }
@@ -61,24 +61,43 @@ export interface PortfolioSettings {
   university: string;
   educationField: string;
   githubUrl: string;
+  telegramUrl?: string;
+  telegramHandle?: string;
+  email: string;
   vercelUrl: string;
   cvUrl: string;
   bio: string;
   tagline: string;
-  [key: string]: string;
+  projectsSeeded?: boolean;
+  [key: string]: string | boolean | undefined;
 }
 
 export interface AdminUser {
-  id: string;
+  uid: string;
   email: string;
-  name: string;
-  role: string;
+  displayName?: string;
 }
 
-export interface SkillItem {
-  name: string;
-  category: string;
-  icon?: string;
-  description?: string;
-  verified: boolean;
+export type DeviceCategory = 'desktop' | 'mobile' | 'tablet';
+
+export interface AnalyticsEvent {
+  id?: string;
+  type: 'pageview';
+  path: string;
+  referrer: string;
+  device: DeviceCategory;
+  date: string; // YYYY-MM-DD
+  visitorId: string; // anonymous random browser token (non-PII)
+  sessionId: string; // anonymous random session token (non-PII)
+  createdAtMs: number;
+}
+
+export interface AnalyticsSummary {
+  totalVisitors: number; // total unique sessions
+  uniqueVisitors: number; // distinct anonymous visitorIds
+  pageViews: number; // total pageview events
+  visitorsOverTime: { date: string; visitors: number; pageViews: number }[];
+  topPages: { path: string; views: number; uniqueVisitors: number }[];
+  referrers: { source: string; count: number }[];
+  devices: { device: DeviceCategory; count: number; percentage: number }[];
 }

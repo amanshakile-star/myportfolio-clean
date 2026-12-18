@@ -1,8 +1,6 @@
 %PDF-1.4
 1 0 obj
-<< /Title (Abdushekur Aman - Curriculum Vitae)
-   /Author (Abdushekur Aman)
-   /Creator (Portfolio System) >>
+<< /Title (Abdushekur Aman - Curriculum Vitae) /Author (Abdushekur Aman) /Creator (Portfolio System) >>
 endobj
 2 0 obj
 << /Type /Catalog /Pages 3 0 R >>
@@ -13,59 +11,71 @@ endobj
 4 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 6 0 R >> >> >>
 endobj
-6 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
-endobj
 5 0 obj
-<< /Length 520 >>
+<< /Length 1345 >>
 stream
 BT
-/F1 20 Tf
-50 720 Td
+/F1 16 Tf
+50 740 Td
 (ABDUSHEKUR AMAN - FULL-STACK DEVELOPER) Tj
-/F1 11 Tf
-0 -25 Td
+/F1 10 Tf
+0 -22 Td
 (Location: Harar, Ethiopia | Haramaya University - Information Science) Tj
-0 -18 Td
+0 -15 Td
 (Email: abdushakuraman7@gmail.com | Telegram: @TheBrianic20 | GitHub: amanshakile-star) Tj
-0 -30 Td
-(EDUCATION:) Tj
-0 -18 Td
-(Haramaya University - Information Science Student) Tj
-0 -25 Td
-(TECHNICAL SKILLS:) Tj
-0 -18 Td
+/F1 11 Tf
+0 -26 Td
+(EDUCATION) Tj
+/F1 10 Tf
+0 -16 Td
+(Haramaya University - Department of Information Science) Tj
+/F1 11 Tf
+0 -26 Td
+(TECHNICAL SKILLS) Tj
+/F1 10 Tf
+0 -16 Td
 (Programming: JavaScript, TypeScript, Kotlin, Dart) Tj
+0 -15 Td
+(Web & PWA: React, HTML, CSS, Tailwind CSS, Vite) Tj
+0 -15 Td
+(Mobile: Kotlin, Jetpack Compose, Flutter) Tj
+0 -15 Td
+(Backend & Database: Firebase, Node.js, Express, PostgreSQL) Tj
+/F1 11 Tf
+0 -26 Td
+(PROJECTS) Tj
+/F1 10 Tf
 0 -16 Td
-(Web Development: React, HTML, CSS, Tailwind CSS, Vite) Tj
-0 -16 Td
-(App Development: Kotlin, Jetpack Compose, Flutter) Tj
-0 -16 Td
-(Backend & Database: Node.js, Express, Firebase, PostgreSQL) Tj
-0 -25 Td
-(PROJECTS:) Tj
-0 -18 Td
-(1. Harmony Hotel - Web App \(https://harmonyhotelhub.vercel.app/\)) Tj
-0 -18 Td
-(2. Note Taking Application - Web App \(https://notetakingapp-iota.vercel.app/\)) Tj
-0 -18 Td
-(3. Aqua Link - Web App \(https://aqualink-theta.vercel.app/\)) Tj
-0 -18 Td
-(4. Hafzi Center - Android App \(In Development\)) Tj
+(1. Harmony Hotel - Web [Completed] https://harmonyhotelhub.vercel.app/) Tj
+0 -15 Td
+(2. Note Taking Application - Web [Completed] https://notetakingapp-iota.vercel.app/) Tj
+0 -15 Td
+(3. Aqua Link - Web [Completed] https://aqualink-theta.vercel.app/) Tj
+0 -15 Td
+(4. Chessmate AI - Web [Completed] github.com/amanshakile-star/chessmate-ai-d322b253) Tj
+0 -15 Td
+(5. DocuFlow - PWA [Completed] https://docu-flow-wine.vercel.app/) Tj
+0 -15 Td
+(6. Hafzi Center - Mobile [Completed] Kotlin, Jetpack Compose, Room, Firebase) Tj
+0 -15 Td
+(7. Crossfill - Mobile [Completed] Kotlin, Jetpack Compose, Room, DataStore) Tj
 ET
 endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 xref
 0 7
 0000000000 65535 f 
 0000000009 00000 n 
-0000000120 00000 n 
-0000000173 00000 n 
-0000000230 00000 n 
-0000000424 00000 n 
-0000000347 00000 n 
+0000000128 00000 n 
+0000000177 00000 n 
+0000000234 00000 n 
+0000000360 00000 n 
+0000001757 00000 n 
 trailer
 << /Size 7 /Root 2 0 R /Info 1 0 R >>
 startxref
-996
+1827
 %%EOF

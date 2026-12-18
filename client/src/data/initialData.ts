@@ -1,4 +1,13 @@
-import { Project, PortfolioSettings } from '../types';
+import { Project, ProjectCategory, PortfolioSettings } from '../types';
+
+export const PROJECT_CATEGORIES: ProjectCategory[] = ['Web', 'PWA', 'Mobile'];
+
+export function normalizeProjectCategory(category?: string): ProjectCategory {
+  const val = (category || '').trim().toLowerCase();
+  if (val === 'pwa' || val.includes('progressive')) return 'PWA';
+  if (val === 'mobile' || val.includes('app development') || val.includes('android')) return 'Mobile';
+  return 'Web';
+}
 
 export const INITIAL_SETTINGS: PortfolioSettings = {
   ownerName: 'Abdushekur Aman',
@@ -12,7 +21,7 @@ export const INITIAL_SETTINGS: PortfolioSettings = {
   email: 'abdushakuraman7@gmail.com',
   vercelUrl: 'https://vercel.com/shake-abdella',
   cvUrl: '/resume.pdf',
-  bio: 'I am Abdushekur Aman, a Full-Stack Developer and Information Science student at Haramaya University in Harar, Ethiopia. I build websites, mobile applications, and backend integrations with clean and practical architecture.',
+  bio: 'I am Abdushekur Aman, a Full-Stack Developer and Information Science student at Haramaya University in Harar, Ethiopia. I build web applications, Progressive Web Apps, and mobile apps with clean and practical architecture.',
   tagline: 'Full-Stack Developer & Information Science Student',
 };
 
@@ -31,7 +40,7 @@ export const INITIAL_PROJECTS: Project[] = [
     published: true,
     order: 1,
     coverImage: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
-    categoryName: 'Web Development',
+    categoryName: 'Web',
     architecture: 'Single Page Application (SPA) built with React, TypeScript, Vite, and Tailwind CSS.',
     frontendDetails: 'React components styled with Tailwind CSS and Shadcn UI primitives.',
     backendDetails: 'Client-side application configured for static deployment and web inquiries.',
@@ -57,8 +66,8 @@ export const INITIAL_PROJECTS: Project[] = [
     published: true,
     order: 2,
     coverImage: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=80',
-    categoryName: 'Web Development',
-    architecture: 'Progressive Web App built with React and integrated with Firebase Authentication and Firestore.',
+    categoryName: 'Web',
+    architecture: 'Web application built with React and integrated with Firebase Authentication and Firestore.',
     frontendDetails: 'React, Tailwind CSS, Lucide icons, and React-Quill for text formatting.',
     backendDetails: 'Firebase Authentication for user sign-in and Cloud Firestore for note storage.',
     databaseDetails: 'Cloud Firestore collections for user notes and tags.',
@@ -82,8 +91,8 @@ export const INITIAL_PROJECTS: Project[] = [
     featured: true,
     published: true,
     order: 3,
-    coverImage: 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=1200&q=80',
-    categoryName: 'Web Development',
+    coverImage: '/images/aqua-link-cover.jpg',
+    categoryName: 'Web',
     architecture: 'React and TypeScript dashboard communicating with Firebase Firestore.',
     frontendDetails: 'Dashboard interface with order tables and incident reporting views.',
     backendDetails: 'Firebase BaaS with Firestore security rules and authentication.',
@@ -109,7 +118,7 @@ export const INITIAL_PROJECTS: Project[] = [
     published: true,
     order: 4,
     coverImage: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1200&q=80',
-    categoryName: 'Web Development',
+    categoryName: 'Web',
     architecture: 'React frontend with Chess.js move validation and local game history.',
     frontendDetails: 'Interactive board UI with Radix UI primitives and Tailwind CSS.',
     backendDetails: 'Client-side rule evaluation using Chess.js engine.',
@@ -122,28 +131,78 @@ export const INITIAL_PROJECTS: Project[] = [
   },
   {
     id: 'proj-5',
-    title: 'Hafzi Center',
-    slug: 'hafzi-center',
-    summary: 'An Android app for organizing Quran memorization, currently in active development.',
-    description: 'Hafzi Center is an Android application currently in development. It is designed to assist Quran students and teachers in tracking memorization progress (Sabaq, Sabqi, and Manzil) with offline data support.',
-    problem: 'Tracking Quran memorization assignments and progress without relying solely on paper logs.',
-    solution: 'Developing an Android app with Jetpack Compose and local Room database storage for offline use.',
-    targetUsers: 'Quran memorization students and teachers.',
-    status: 'IN_DEVELOPMENT',
+    title: 'DocuFlow',
+    slug: 'docuflow',
+    summary: 'A privacy-first, offline-capable Progressive Web App for client-side OCR, PDF tools, and slide conversion.',
+    description: 'DocuFlow is a 100% client-side, offline-capable Progressive Web App built with React, TypeScript, Vite, and Workbox. All document tasks run directly inside the browser—including Image-to-Text OCR (Tesseract.js), PDF text extraction (PDF.js), PDF merge/split/compress/rotate/reorder tools (pdf-lib), and PowerPoint-to-PDF conversion—without uploading files to any server.',
+    problem: 'Processing PDFs, scanned images, and presentations quickly without uploading private files to external cloud servers.',
+    solution: 'Built a frontend-only PWA workspace with Workbox service worker caching and browser-based PDF/OCR libraries.',
+    targetUsers: 'Students, professionals, and anyone working with PDFs, images, and slides offline or privately.',
+    status: 'COMPLETED',
     featured: true,
     published: true,
     order: 5,
-    coverImage: 'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80',
-    categoryName: 'App Development',
-    architecture: 'Native Android application using Kotlin, Jetpack Compose, and Room Database.',
-    frontendDetails: 'Declarative mobile UI created with Jetpack Compose.',
-    backendDetails: 'Local SQLite database via Room ORM; cloud synchronization planned.',
-    databaseDetails: 'Room tables for student records, assignments, and review logs.',
-    myContributions: 'Architecting the Compose UI screens and Room database schema.',
-    technologies: ['Kotlin', 'Jetpack Compose', 'Room Database', 'Android SDK'],
+    coverImage: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80',
+    categoryName: 'PWA',
+    architecture: 'Client-side Progressive Web App using Workbox service worker, Web Workers, and localStorage activity metadata.',
+    frontendDetails: 'React, TypeScript, Tailwind CSS, and responsive multi-tool workspace.',
+    backendDetails: '100% frontend-only processing with zero external file-processing APIs.',
+    databaseDetails: 'Browser localStorage for preferences and recent processing history.',
+    myContributions: 'Designed and built the PWA workspace, client-side PDF/OCR tool flows, and Vercel deployment.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Workbox PWA', 'PDF.js', 'pdf-lib', 'Tesseract.js'],
     links: [
-      { label: 'Status: In Development', url: '#', type: 'DOCS' },
-      { label: 'Private Repository', url: 'https://github.com/amanshakile-star', type: 'GITHUB' },
+      { label: 'Live Demo', url: 'https://docu-flow-wine.vercel.app/', type: 'DEMO' },
+      { label: 'GitHub Repository', url: 'https://github.com/amanshakile-star/DocuFlow', type: 'GITHUB' },
+    ],
+  },
+  {
+    id: 'proj-6',
+    title: 'Hafzi Center',
+    slug: 'hafzi-center',
+    summary: 'An Android app for organizing Quran memorization, revision schedules, and teacher tracking.',
+    description: 'Hafzi Center is an Android application built with Kotlin and Jetpack Compose to assist Quran students and teachers in tracking memorization progress (Sabaq, Sabqi, and Manzil), revision schedules, assignments, and mistake logs with offline Room storage and Firebase synchronization.',
+    problem: 'Tracking Quran memorization assignments, mistakes, and revision progress without relying solely on paper logs.',
+    solution: 'Built an Android app with Jetpack Compose, local Room SQLite persistence, and Firebase sync for student-teacher workflows.',
+    targetUsers: 'Quran memorization students and teachers.',
+    status: 'COMPLETED',
+    featured: true,
+    published: true,
+    order: 6,
+    coverImage: 'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80',
+    categoryName: 'Mobile',
+    architecture: 'Native Android application using Kotlin, Jetpack Compose, Room Database, and Firebase.',
+    frontendDetails: 'Declarative mobile UI created with Jetpack Compose and Material 3.',
+    backendDetails: 'Offline-first Room database with Firebase Authentication and Cloud Firestore synchronization.',
+    databaseDetails: 'Room tables for student logs, mistakes, assignments, and revision schedules.',
+    myContributions: 'Built the Compose UI screens, Room database schema, and Firebase synchronization.',
+    technologies: ['Kotlin', 'Jetpack Compose', 'Room Database', 'Firebase', 'DataStore'],
+    links: [
+      { label: 'GitHub Repository', url: 'https://github.com/amanshakile-star/hifzi-center', type: 'GITHUB' },
+    ],
+  },
+  {
+    id: 'proj-7',
+    title: 'Crossfill',
+    slug: 'crossfill',
+    summary: 'An offline-first Android crossword puzzle game built with Kotlin and Jetpack Compose.',
+    description: 'Crossfill is an offline-first Android crossword puzzle application featuring 150 progressive stages, a custom interactive crossword grid with shared-letter intersections, an offline points wallet and smart hint system, and Room + DataStore local persistence.',
+    problem: 'Providing a calm, responsive crossword game that works completely offline without requiring user accounts or cloud servers.',
+    solution: 'Built a clean MVVM Android app in Kotlin and Jetpack Compose with a dedicated CrosswordBoardEngine and local Room persistence.',
+    targetUsers: 'Android users looking for an offline word and crossword puzzle game.',
+    status: 'COMPLETED',
+    featured: true,
+    published: true,
+    order: 7,
+    coverImage: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80',
+    categoryName: 'Mobile',
+    architecture: 'MVVM Android architecture separating core, domain (CrosswordBoardEngine), data (Room & DataStore), and Compose presentation layers.',
+    frontendDetails: 'Material 3 Jetpack Compose UI with warm light/dark themes, custom crossword keyboard, and clue bottom sheet.',
+    backendDetails: 'Fully offline local gameplay engine with optional Google AdMob rewarded ads for bonus hint points.',
+    databaseDetails: 'Room database for stage progress, points wallet, and unfinished board states, plus DataStore for user preferences.',
+    myContributions: 'Designed the MVVM architecture, crossword engine, stage progression logic, and Jetpack Compose UI.',
+    technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room Database', 'DataStore'],
+    links: [
+      { label: 'GitHub Repository', url: 'https://github.com/amanshakile-star/crossfill', type: 'GITHUB' },
     ],
   },
 ];
@@ -154,68 +213,30 @@ export const TECHNICAL_SKILLS: { category: string; skills: string[] }[] = [
     skills: ['JavaScript', 'TypeScript', 'Kotlin', 'Dart'],
   },
   {
-    category: 'Web Development',
+    category: 'Web & PWA',
     skills: ['React', 'HTML', 'CSS', 'Tailwind CSS', 'Vite'],
   },
   {
-    category: 'App Development',
+    category: 'Mobile Development',
     skills: ['Kotlin', 'Jetpack Compose', 'Flutter'],
   },
   {
-    category: 'Backend and Database',
-    skills: ['Node.js', 'Express', 'Firebase', 'PostgreSQL'],
+    category: 'Backend & Database',
+    skills: ['Firebase', 'Node.js', 'Express', 'PostgreSQL'],
   },
 ];
 
 export const WHAT_I_DO = [
   {
-    title: 'Web Development',
-    description: 'Building responsive websites and web applications with React, TypeScript, and modern styling.',
+    title: 'Web & PWA Development',
+    description: 'Building responsive websites, web apps, and offline-capable Progressive Web Apps with React, TypeScript, and modern styling.',
   },
   {
-    title: 'App Development',
-    description: 'Working on mobile application development for Android using Kotlin and Jetpack Compose, and cross-platform apps with Flutter.',
+    title: 'Mobile Development',
+    description: 'Building Android applications using Kotlin and Jetpack Compose, alongside cross-platform exploration with Flutter.',
   },
   {
     title: 'Backend Integrations',
-    description: 'Working with backend services and databases such as Firebase, Supabase, Node.js, and PostgreSQL.',
-  },
-];
-
-export const DISCOVERED_REPOSITORIES = [
-  {
-    name: 'AquaLink',
-    description: 'Water delivery management and infrastructure reporting dashboard.',
-    language: 'TypeScript',
-    url: 'https://github.com/amanshakile-star/AquaLink',
-    status: 'COMPLETED',
-  },
-  {
-    name: 'NOTE-TAKING-APP',
-    description: 'Note taking application with rich text formatting and Firebase sync.',
-    language: 'JavaScript / TypeScript',
-    url: 'https://github.com/amanshakile-star/NOTE-TAKING-APP',
-    status: 'COMPLETED',
-  },
-  {
-    name: 'chessmate-ai-d322b253',
-    description: 'Chess board application with Chess.js and Radix UI.',
-    language: 'TypeScript',
-    url: 'https://github.com/amanshakile-star/chessmate-ai-d322b253',
-    status: 'COMPLETED',
-  },
-  {
-    name: 'my-first',
-    description: 'Login form practice project.',
-    language: 'CSS / HTML',
-    url: 'https://github.com/amanshakile-star/my-first',
-    status: 'PRACTICE',
-  },
-  {
-    name: 'chessmate-AI',
-    description: 'Early chess repository foundation.',
-    language: 'TypeScript',
-    url: 'https://github.com/amanshakile-star/chessmate-AI',
-    status: 'ARCHIVED',
+    description: 'Integrating authentication, databases, and storage using Firebase, Node.js, and relational data models.',
   },
 ];

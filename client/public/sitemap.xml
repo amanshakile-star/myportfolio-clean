@@ -36,14 +36,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://abdushekur-aman.dev/projects/chessmate-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://abdushekur-aman.dev/projects/docuflow</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://abdushekur-aman.dev/projects/hafzi-center</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://abdushekur-aman.dev/telegram-specialization</loc>
+    <loc>https://abdushekur-aman.dev/projects/crossfill</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://abdushekur-aman.dev/resume</loc>

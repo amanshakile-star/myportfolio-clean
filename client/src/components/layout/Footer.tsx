@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Github, Send, Mail, MapPin } from 'lucide-react';
+import { Github, Send, Mail, MapPin, Lock } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -56,11 +56,27 @@ export const Footer: React.FC = () => {
             <MapPin className="w-3.5 h-3.5 text-brand-500" />
             Harar, Ethiopia
           </span>
-          <div className="flex items-center gap-4">
-            <Link to="/about" className="hover:text-brand-500">About</Link>
-            <Link to="/projects" className="hover:text-brand-500">Projects</Link>
-            <Link to="/resume" className="hover:text-brand-500">Resume</Link>
-            <Link to="/contact" className="hover:text-brand-500">Contact</Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/about" className="hover:text-brand-500 transition-colors">
+              About
+            </Link>
+            <Link to="/projects" className="hover:text-brand-500 transition-colors">
+              Projects
+            </Link>
+            <Link to="/resume" className="hover:text-brand-500 transition-colors">
+              Resume
+            </Link>
+            <Link to="/contact" className="hover:text-brand-500 transition-colors">
+              Contact
+            </Link>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1 hover:text-brand-500 transition-colors"
+              aria-label="Admin Dashboard"
+            >
+              <Lock className="w-3 h-3" />
+              Admin
+            </Link>
           </div>
           <span>© {currentYear} Abdushekur Aman</span>
         </div>
