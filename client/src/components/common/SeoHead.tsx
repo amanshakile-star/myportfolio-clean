@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 
+export const BASE_SITE_TITLE = 'Abdushekur Aman - Personal Portfolio';
+
 interface SeoHeadProps {
-  title: string;
+  title?: string;
   description?: string;
   noIndex?: boolean;
 }
@@ -12,7 +14,10 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   noIndex = false,
 }) => {
   useEffect(() => {
-    const fullTitle = `${title} | Abdushekur Aman — Full-Stack Developer`;
+    const fullTitle =
+      !title || title === BASE_SITE_TITLE
+        ? BASE_SITE_TITLE
+        : `${title} | ${BASE_SITE_TITLE}`;
     document.title = fullTitle;
 
     if (description) {
@@ -30,6 +35,9 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', fullTitle);
+
+    const twTitle = document.querySelector('meta[property="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', fullTitle);
 
     let robotsMeta = document.querySelector('meta[name="robots"]');
     if (noIndex) {

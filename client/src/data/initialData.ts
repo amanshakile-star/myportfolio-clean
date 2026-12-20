@@ -126,6 +126,7 @@ export const INITIAL_PROJECTS: Project[] = [
     myContributions: 'Implemented the board interface and connected the game validation logic.',
     technologies: ['React', 'TypeScript', 'Chess.js', 'Tailwind CSS'],
     links: [
+      { label: 'Live Demo', url: 'https://chessmate-ai-d322b2534.vercel.app/', type: 'DEMO' },
       { label: 'GitHub Repository', url: 'https://github.com/amanshakile-star/chessmate-ai-d322b253', type: 'GITHUB' },
     ],
   },

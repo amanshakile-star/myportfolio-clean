@@ -118,6 +118,7 @@ describe('Public Pages & Theme Integration', () => {
     );
 
     expect(await screen.findByText('DocuFlow')).toBeInTheDocument();
+    expect(document.title).toBe('Abdushekur Aman - Personal Portfolio');
     expect(screen.getByTestId('animated-background')).toBeInTheDocument();
     expect(screen.getByTestId('completed-projects-count')).toHaveTextContent('7');
     expect(screen.getByTestId('inprogress-projects-count')).toHaveTextContent('0');

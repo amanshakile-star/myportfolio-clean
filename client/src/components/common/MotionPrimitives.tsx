@@ -70,48 +70,39 @@ interface ProfilePhotoProps {
 
 const VERIFIED_TECH_BADGES = [
   {
-    name: 'React',
+    name: 'HTML',
     positionClass: '-top-5 left-1/2 -translate-x-1/2',
     spinDuration: 7,
     accentClass:
-      'text-cyan-500 dark:text-cyan-400 border-cyan-400/50 shadow-[0_6px_22px_rgba(34,211,238,0.35)]',
+      'text-orange-600 dark:text-orange-400 border-orange-400/50 shadow-[0_6px_22px_rgba(249,115,22,0.35)]',
     icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="w-5 h-5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-      >
-        <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
-        <ellipse cx="12" cy="12" rx="9" ry="3.8" />
-        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
-        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
-      </svg>
-    ),
-  },
-  {
-    name: 'TypeScript',
-    positionClass: 'top-1/2 -right-5 -translate-y-1/2',
-    spinDuration: 8,
-    accentClass:
-      'text-blue-600 dark:text-blue-400 border-blue-400/50 shadow-[0_6px_22px_rgba(96,165,250,0.35)]',
-    icon: (
-      <span className="text-xs font-mono font-extrabold tracking-tight">
-        TS
+      <span className="text-[10px] font-mono font-extrabold tracking-tight">
+        HTML
       </span>
     ),
   },
   {
-    name: 'Kotlin',
+    name: 'CSS',
+    positionClass: 'top-1/2 -right-5 -translate-y-1/2',
+    spinDuration: 8,
+    accentClass:
+      'text-sky-600 dark:text-sky-400 border-sky-400/50 shadow-[0_6px_22px_rgba(56,189,248,0.35)]',
+    icon: (
+      <span className="text-[10px] font-mono font-extrabold tracking-tight">
+        CSS
+      </span>
+    ),
+  },
+  {
+    name: 'JavaScript',
     positionClass: '-bottom-5 left-1/2 -translate-x-1/2',
     spinDuration: 7.5,
     accentClass:
-      'text-purple-600 dark:text-purple-400 border-purple-400/50 shadow-[0_6px_22px_rgba(167,139,250,0.35)]',
+      'text-yellow-600 dark:text-yellow-400 border-yellow-400/50 shadow-[0_6px_22px_rgba(250,204,21,0.35)]',
     icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
-        <path d="M3 3h18L12 12l9 9H3V3z" />
-      </svg>
+      <span className="text-xs font-mono font-extrabold tracking-tight">
+        JS
+      </span>
     ),
   },
   {

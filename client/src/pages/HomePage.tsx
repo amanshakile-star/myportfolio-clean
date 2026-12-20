@@ -39,7 +39,6 @@ export const HomePage: React.FC = () => {
   return (
     <PageTransition>
       <SeoHead
-        title="Full-Stack Developer"
         description="Official portfolio of Abdushekur Aman — Full-Stack Developer and Information Science student at Haramaya University, Harar, Ethiopia."
       />
       <div className="relative overflow-hidden">

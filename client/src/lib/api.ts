@@ -90,8 +90,28 @@ function resolveCoverImage(slug: string, rawCover?: string): string | undefined 
   return rawCover || undefined;
 }
 
+function resolveProjectLinks(
+  slug: string,
+  links: Project['links']
+): Project['links'] {
+  if (slug === 'chessmate-ai' && !links.some((l) => l.type === 'DEMO')) {
+    return [
+      {
+        label: 'Live Demo',
+        url: 'https://chessmate-ai-d322b2534.vercel.app/',
+        type: 'DEMO',
+      },
+      ...links,
+    ];
+  }
+  return links;
+}
+
 function mapDocToProject(id: string, data: Record<string, unknown>): Project {
   const slug = String(data.slug || id);
+  const rawLinks = Array.isArray(data.links)
+    ? (data.links as Project['links'])
+    : [];
   return {
     id,
     title: String(data.title || ''),
@@ -123,7 +143,7 @@ function mapDocToProject(id: string, data: Record<string, unknown>): Project {
     technologies: Array.isArray(data.technologies)
       ? data.technologies.map(String)
       : [],
-    links: Array.isArray(data.links) ? (data.links as Project['links']) : [],
+    links: resolveProjectLinks(slug, rawLinks),
     images: Array.isArray(data.images) ? (data.images as Project['images']) : [],
     createdAt: data.createdAt ? String(data.createdAt) : undefined,
     updatedAt: data.updatedAt ? String(data.updatedAt) : undefined,

@@ -67,6 +67,11 @@ describe('Portfolio verified project data & content', () => {
 
     const aquaLink = INITIAL_PROJECTS.find((p) => p.slug === 'aqua-link');
     expect(aquaLink?.coverImage).toBe('/images/aqua-link-cover.jpg');
+
+    const chessmate = INITIAL_PROJECTS.find((p) => p.slug === 'chessmate-ai');
+    expect(chessmate?.links.find((l) => l.type === 'DEMO')?.url).toBe(
+      'https://chessmate-ai-d322b2534.vercel.app/'
+    );
   });
 
   it('does not claim Telegram Mini Apps or Telegram Bots as skills', () => {
@@ -104,7 +109,14 @@ describe('Homepage project counts', () => {
     expect(screen.getByTestId('profile-photo-3d')).toBeInTheDocument();
     expect(screen.getByTestId('profile-photo-frame')).toHaveClass('rounded-full');
     expect(screen.getByTestId('tech-orbit-ring')).toBeInTheDocument();
-    expect(screen.getAllByTestId('floating-tech-badge')).toHaveLength(4);
+    const badges = screen.getAllByTestId('floating-tech-badge');
+    expect(badges).toHaveLength(4);
+    expect(badges.map((b) => b.getAttribute('aria-label'))).toEqual([
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'Firebase',
+    ]);
 
     const portrait = screen.getByTestId('profile-photo-3d');
     fireEvent.pointerEnter(portrait, { pointerType: 'mouse' });
