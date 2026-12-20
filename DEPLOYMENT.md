@@ -1,41 +1,41 @@
 # Vercel Deployment Guide — Abdushekur Aman Portfolio
 
-This guide explains how to deploy the portfolio to **Vercel** in under 2 minutes.
+This guide explains how to deploy the portfolio from GitHub (`amanshakile-star/myportfolio-clean`) to **Vercel**.
 
 ---
 
-## ⚡ Quick Deployment Steps
+## Vercel Project Settings
 
-### Method 1: Deploy Directly from Vercel Dashboard (Recommended)
+1. **Import Git Repository**:
+   - Go to [Vercel Dashboard](https://vercel.com/dashboard) → **Add New...** → **Project**.
+   - Select `amanshakile-star/myportfolio-clean`.
 
-1. **Sign in to Vercel**
-   - Go to [https://vercel.com/dashboard](https://vercel.com/dashboard).
+2. **Root Directory & Build Configuration**:
+   - **Root Directory**: Leave as `./` (Repository Root). Do **not** switch Root Directory to `client`, because the root [vercel.json](vercel.json) already coordinates the `client` install, build, output, and SPA rewrites.
+   - **Install Command**: `npm --prefix client ci` (defined in `vercel.json`)
+   - **Build Command**: `npm --prefix client run build` (defined in `vercel.json`)
+   - **Output Directory**: `client/dist` (defined in `vercel.json`)
 
-2. **Import Git Repository**
-   - Click **Add New...** > **Project**.
-   - Select your GitHub repository: `amanshakile-star/my-portfolio`.
+3. **Environment Variables (Firebase)**:
+   Add these 5 variables in **Vercel → Project Settings → Environment Variables** before deploying:
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN` (`abdushekur-portfolio.firebaseapp.com`)
+   - `VITE_FIREBASE_PROJECT_ID` (`abdushekur-portfolio`)
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID`
+   - `VITE_FIREBASE_APP_ID`
 
-3. **Configure Project Settings**
-   The repository already includes root-level and client-level configurations (`vercel.json`), so defaults will work out-of-the-box:
-
-   - **Framework Preset**: `Vite`
-   - **Root Directory**: Leave as `./` (or select `client`)
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `client/dist` (or `dist` if Root Directory is `client`)
-   - **Install Command**: `npm --prefix client install` (or automatic)
-
-4. **Deploy**
-   - Click **Deploy**.
-   - Vercel will build the project and output your live deployment URL: `https://my-portfolio-*.vercel.app`.
+4. **Deploy**:
+   - Click **Deploy**. Automatic deployments will trigger on every push to `main`.
 
 ---
 
-## 🛠️ SPA Routing & 404 Prevention
+## SPA Routing & 404 Prevention
 
-This project uses React Router. To prevent 404 errors when reloading subpages (such as `/projects`, `/about`, `/contact`, `/resume`), the repository includes `vercel.json` rewrites:
+React Router handles client-side navigation (`/about`, `/skills`, `/projects`, `/projects/:slug`, `/resume`, `/contact`, `/admin`, `/admin/login`). Root [vercel.json](vercel.json) routes all paths to `/index.html`:
 
 ```json
 {
+  "installCommand": "npm --prefix client ci",
   "buildCommand": "npm --prefix client run build",
   "outputDirectory": "client/dist",
   "rewrites": [
@@ -46,19 +46,3 @@ This project uses React Router. To prevent 404 errors when reloading subpages (s
   ]
 }
 ```
-
-This guarantees that all route requests are served by the Vite application index and handled smoothly by client-side routing.
-
----
-
-## ✅ Post-Deployment Verification Checklist
-
-Once the deployment completes:
-
-1. **Home Page**: Check the intro, verified project stats (4 completed, 1 in progress), and profile image.
-2. **Theme Switch**: Click the Sun/Moon toggle to ensure dark/light mode switches smoothly.
-3. **Projects Page**: Verify that all 5 projects (Harmony Hotel, Note Taking App, Aqua Link, Chessmate AI, Hafzi Center) render with their actual links.
-4. **Project Detail Pages**: Click into any project to verify the project overview, key features, and source/live links.
-5. **Resume Page**: Check that the CV view, Print/Save PDF, and Download PDF buttons function.
-6. **Contact Page**: Test the contact form and confirm it opens the prefilled email addressed to `abdushakuraman7@gmail.com`.
-7. **Direct URL Reloads**: Refresh on `/projects` and `/about` to confirm Vercel rewrites prevent 404 errors.
